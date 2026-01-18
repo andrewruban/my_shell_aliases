@@ -1,0 +1,17 @@
+# Create and push a new branch
+gnb() {
+  git checkout -b "$1"
+  git push -u origin "$1"
+}
+
+# Kill process on a port
+killport() {
+  lsof -ti:$1 | xargs kill -9
+}
+
+# Quick commit & push
+qc() {
+  git add .
+  git commit -m "$1"
+  git push
+}
